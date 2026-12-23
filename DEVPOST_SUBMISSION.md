@@ -3,7 +3,10 @@
 - **Deadline:** January 11, 2027 at 10:00 AM CT
 - **Prize Pool:** $10,000 cash ($5K / $3K / $2K) + Mozilla credits
 - **Extra Spend:** $0.00 (100% static HTML/JS/JSON, zero server runtime, zero CI burn)
-- **Status:** Stage-2 QA fixes applied locally. Not submitted. Needs GOV: (Document Verification) re-QA and The Dill's final OK.
+- **Status:** Published. Live site and public source repo are online. Not yet submitted on Devpost.
+- **Live site (HTTPS, CORS `Access-Control-Allow-Origin: *`):** https://bayouport-agentic-dispatch.vercel.app/
+- **Live peer site:** https://bayouport-agentic-dispatch.vercel.app/peer-tugboat/
+- **Public source repo (MIT):** https://github.com/WeAreResilience/bayouport-agentic-dispatch
 
 ## What It Delivers
 1. **Open Agentic Web MVP Profile 0.3 files:** `agent-manifest.json`, `bayouport_dispatch.network.json` (4 agents, each with a `function.description`), and a spec §3.3 `links.json` (`version` + `networks` map) that binds the named link `bayou_tug_fleet`. The linked peer site `peer-tugboat/` is a real static agent site with its own `index.html`, `agent-manifest.json`, `bayou_tug_fleet.network.json`, `site-actions.js`, and `fleet.json`. `vercel.json` and `_headers` send `Access-Control-Allow-Origin: *`.

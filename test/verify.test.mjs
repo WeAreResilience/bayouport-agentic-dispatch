@@ -15,6 +15,8 @@ const readJson = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 const manifest = readJson("agent-manifest.json");
 const network = readJson("bayouport_dispatch.network.json");
 const peerManifest = readJson("peer-tugboat/agent-manifest.json");
+const LIVE_PEER_BASE = "https://bayouport-agentic-dispatch.vercel.app/peer-tugboat/";
+const LIVE_PEER_NETWORK_URL = `${LIVE_PEER_BASE}bayou_tug_fleet`;
 const peerNetwork = readJson("peer-tugboat/bayou_tug_fleet.network.json");
 const links = readJson("links.json");
 
@@ -97,7 +99,8 @@ test("Consent-before-mutation: berth board is unchanged while the consent card i
     assert.equal(res.receipt.sha256.length, 64);
     // Real section 3.2 chain, in order
     const urls = log.map((r) => r.url.replace(base, "/"));
-    assert.deepEqual(urls, ["/links.json", "/peer-tugboat/agent-manifest.json", "/peer-tugboat/bayou_tug_fleet.network.json", "/peer-tugboat/fleet.json"]);
+    assert.equal(links.networks.bayouport_dispatch.bayou_tug_fleet, LIVE_PEER_NETWORK_URL, "links.json binds the full published https peer network URL");
+    assert.deepEqual(urls, ["/links.json", `${LIVE_PEER_BASE}agent-manifest.json`, `${LIVE_PEER_BASE}bayou_tug_fleet.network.json`, `${LIVE_PEER_BASE}fleet.json`]);
     assert.equal(res.tugResult.source, "peer-site");
     assert.equal(res.tugResult.assignedTug, "TUG Teche Titan (4,200 HP)");
     assert.equal(res.tugResult.etaMinutes, 14);
@@ -169,7 +172,7 @@ test("BYOK: a real POST to the provider's OpenAI-compatible /chat/completions ca
     const statusAtConsent = [];
     const mockFetch = async (url, init = {}) => {
       const u = String(url);
-      if (u.startsWith(base)) { calls.push({ url: u, kind: "site" }); return fetch(url, init); }
+      if (u.startsWith(base) || u.startsWith(LIVE_PEER_BASE)) { calls.push({ url: u, kind: "site" }); return fetch(url, init); }
       calls.push({ url: u, kind: "model", init });
       const msg = modelScript[Math.min(step++, modelScript.length - 1)];
       return new Response(JSON.stringify({ model: "mock-model", choices: [{ message: { role: "assistant", ...msg } }] }), { status: 200, headers: { "Content-Type": "application/json" } });
