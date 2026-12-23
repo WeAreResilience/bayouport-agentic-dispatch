@@ -15,7 +15,11 @@
 4. **Built-in structural self-check (`runtime/validator.js`, MIT):** A small zero-dependency check of manifest and network structure. It is labeled in the page as a built-in self-check and is **not** the official Cognizant conformance checker.
 
 ## Official Conformance Checker Status
-Both sites were run locally on a CORS-enabled static server against `cognizant-ai-labs/agentic-web` (commit `a54a1e4`). With `--local-site --scripted-only`, both the main site and `peer-tugboat/` return **Result: PASS, exit 0, 0 FAILs**. The full run (with the one real model request) could not finish on this computer because the checker could not reach Otari through its own network proxy; that step still needs to be confirmed from a normal network or after publishing on https.
+Both published sites were checked live on Dec 22, 2026 with the official checker from `cognizant-ai-labs/agentic-web` (commit `a54a1e4`):
+- https://bayouport-agentic-dispatch.vercel.app/ : **Result: PASS, exit 0**, 26 PASS, 0 FAIL, 0 WARN, with `--scripted-only`. `N9 network.peers` passes with the full https partner URL `https://bayouport-agentic-dispatch.vercel.app/peer-tugboat/bayou_tug_fleet`.
+- https://bayouport-agentic-dispatch.vercel.app/peer-tugboat/ : **Result: PASS, exit 0**, 26 PASS, 0 FAIL, 0 WARN, with `--scripted-only`.
+
+The full run, which adds the checker's one real model request to Otari, could not be completed from the build computer: every criterion passed (0 FAIL), but the checker's browser could not open a connection to Otari (`net::ERR_TUNNEL_CONNECTION_FAILED`), so the result was not a PASS. That one real-model step still needs to be confirmed from a normal network.
 
 ## 90-Second Walkthrough Script for The Dill (Required: Entrant's Own Voice, Not AI-Generated)
 Spoken narration, 230 words (about 92 seconds at 150 words per minute).
@@ -34,15 +38,15 @@ Spoken narration, 230 words (about 92 seconds at 150 words per minute).
 
 ## Plain-English Verification & Security Proof
 - **Automated tests:** `npm test` run locally on Dec 22, 2026 — **15 of 15 tests pass, 0 failures**.
-- **Official Cognizant checker:** both the main site and `peer-tugboat/` returned **Result: PASS, exit 0, 0 FAILs** with `--local-site --scripted-only` (saved local logs from the Stage-2 QA run). The full run with a real model request still needs a normal network or the public https site.
+- **Official Cognizant checker:** both the main site and `peer-tugboat/` returned **Result: PASS, exit 0, 0 FAILs** with `--local-site --scripted-only` (saved local logs). The full run with a real model request still needs a normal network or the public https site.
 - **Zero leaked secrets:** a scan of the project files found no real API keys, tokens, or private keys. The only key-like strings are fake placeholders inside the test file. Visitor keys stay in browser sessionStorage and are never sent to the peer site.
 - **License:** MIT (`LICENSE` at project root).
 - **Extra spend:** $0.00. Everything is static HTML/JS/JSON, recorded and tested locally.
 - **Demo media (rendered locally, Dec 22, 2026):** silent 1280x720 H.264 walkthrough ready for The Dill's own voice narration: `media/bayouport_demo_silent_for_founder_voice.mp4` (93.9 s, no audio track), plus 4 screenshots in `media/screenshots/` (`01_overview.png`, `02_consent_card_pending.png`, `03_dispatch_complete_receipt.png`, `04_peer_tugboat_site.png`).
 
 ## Still Needed Before Devpost Submission
-1. Live public `https://` URL with CORS enabled (`Access-Control-Allow-Origin: *`), then rerun the official checker against it.
-2. Public source repo URL.
-3. Devpost screenshots.
-4. Public YouTube walkthrough URL in The Dill's own voice.
-5. Replace relative `./peer-tugboat/bayou_tug_fleet` in `links.json` with the full `https://` peer URL after deploy (clears `N9` warning).
+1. Devpost screenshots (4 are in `media/screenshots/`).
+2. Public YouTube walkthrough URL in The Dill's own voice (silent video: `media/bayouport_demo_silent_for_founder_voice.mp4`, kept outside the repo).
+3. Optional: confirm the official checker's one real Otari model request from a normal network.
+
+Done: live https URL with CORS, public source repo, and full https peer URL in `links.json`.
