@@ -1,0 +1,89 @@
+{
+  "metadata": {
+    "description": "BayouPort 4-agent Gulf Coast port dispatch network."
+  },
+  "network_name": "bayouport_dispatch",
+  "spec_version": "0.3",
+  "front_man": "harbor_coordinator",
+  "llm_config": {
+    "mode": "deterministic-or-byok",
+    "temperature": 0.1
+  },
+  "link_slots": {
+    "bayou_tug_fleet": "Linked peer network of the Atchafalaya Tug & Assist Fleet site"
+  },
+  "tools": [
+    {
+      "name": "harbor_coordinator",
+      "function": {
+        "description": "Front agent that coordinates vessel berth inquiries, safety clearances, berth assignment, and visitor-approved cross-site tugboat dispatch.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The dispatch request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the harbor coordinator for BayouPort, a Gulf Coast port dispatch desk. Coordinate vessel berth inquiries, safety clearances, and visitor-approved cross-site tugboat dispatch. Use berth_scheduler to list and assign berths, compliance_auditor to check clearance and seal receipts, and bayou_tug_fleet only after the visitor approves the Cross-Site Consent Card. Assign a berth only after the visitor has answered the consent card. Never invent tugs, berths, or receipts; use only tool results.",
+      "tools": [
+        "berth_scheduler",
+        "compliance_auditor",
+        "peer_tugboat_broker"
+      ]
+    },
+    {
+      "name": "berth_scheduler",
+      "function": {
+        "description": "Lists open harbor berths and assigns a vessel to an open berth that fits its draft."
+      },
+      "instructions": "Inspect open berths with website_list_berths and assign vessels to available docks with website_assign_berth. Only assign after the visitor has answered the Cross-Site Consent Card.",
+      "tools": [
+        "website_list_berths",
+        "website_assign_berth"
+      ]
+    },
+    {
+      "name": "compliance_auditor",
+      "function": {
+        "description": "Checks vessel draft and hazmat safety clearance and seals a tamper-evident SHA-256 dispatch receipt."
+      },
+      "instructions": "Verify vessel draft and hazmat safety clearance with website_check_clearance, and seal a tamper-evident SHA-256 dispatch receipt with website_seal_dispatch_receipt after the berth is assigned.",
+      "tools": [
+        "website_check_clearance",
+        "website_seal_dispatch_receipt"
+      ]
+    },
+    {
+      "name": "peer_tugboat_broker",
+      "function": {
+        "description": "Bridges to the linked peer agentic site bayou_tug_fleet, only after the visitor approves the Cross-Site Consent Card."
+      },
+      "instructions": "Call the linked peer agentic site bayou_tug_fleet ONLY after the visitor approves the Cross-Site Consent Card. Never forward visitor API keys or private sly_data to the peer site.",
+      "tools": [
+        "bayou_tug_fleet"
+      ]
+    },
+    {
+      "name": "website_list_berths",
+      "toolbox": "website_list_berths"
+    },
+    {
+      "name": "website_assign_berth",
+      "toolbox": "website_assign_berth"
+    },
+    {
+      "name": "website_check_clearance",
+      "toolbox": "website_check_clearance"
+    },
+    {
+      "name": "website_seal_dispatch_receipt",
+      "toolbox": "website_seal_dispatch_receipt"
+    }
+  ]
+}

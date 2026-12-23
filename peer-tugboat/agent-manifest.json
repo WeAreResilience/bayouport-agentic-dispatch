@@ -1,0 +1,39 @@
+{
+  "spec_version": "0.3",
+  "profile": "worldwide-agentic-web-mvp-0.3",
+  "site": {
+    "name": "Atchafalaya Tug & Assist Fleet (Peer Agentic Site)",
+    "publisher": "RESILIENCE Agentic Solutions LLC",
+    "description": "Independent peer agentic website providing tugboat availability and escort ETA quotes from its published fleet list.",
+    "cors_enabled": true
+  },
+  "llm_router": {
+    "default_mode": "deterministic-local",
+    "byok_supported": true,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "peer_policy": {
+    "allow_inbound_peer_calls": true,
+    "require_visitor_consent": true,
+    "forward_visitor_keys_to_peers": false
+  },
+  "networks": [
+    {
+      "name": "bayou_tug_fleet",
+      "front_man": "tug_dispatcher",
+      "hocon": "./bayou_tug_fleet.network.json",
+      "description": "Report available tugboats, horsepower, bollard pull, and escort ETA.",
+      "capabilities": [
+        "tug_availability",
+        "escort_eta_quote"
+      ]
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "get_available_tugs"
+    ]
+  }
+}

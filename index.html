@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+  <title>BayouPort Agentic Dispatch — Open Agentic Web MVP Profile 0.3</title>
+  <style>
+    :root { --bg:#0B0B0C; --card:#131b24; --border:#253344; --accent:#00E0FF; --open:#00E0FF; --warn:#fbbf24; --text:#e6edf5; --muted:#8fa3b8; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); line-height:1.5; }
+    header { padding:20px 28px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+    .brand { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+    .wordmark { display:inline-flex; flex-direction:column; align-items:center; line-height:1; padding:6px 10px; border:1px solid #1d3a44; border-radius:8px; background:#0B0B0C; }
+    .wordmark .wm-top { font-size:20px; font-weight:800; letter-spacing:0.14em; color:#ffffff; }
+    .wordmark .wm-sub { font-size:8.5px; font-weight:700; letter-spacing:0.2em; color:var(--accent); margin-top:4px; text-align:center; white-space:nowrap; }
+    .badges { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
+    .badge { background:#0f293d; color:var(--accent); border:1px solid #1e4d6b; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; white-space:nowrap; }
+    main { max-width:1320px; margin:24px auto; padding:0 20px 48px; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:20px; }
+    @media (max-width:900px){ main{ grid-template-columns:minmax(0,1fr); } header{ padding:16px; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; min-width:0; }
+    h1 { margin:0; font-size:22px; } h2 { margin:0 0 12px; font-size:16px; color:var(--accent); }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--border); vertical-align:top; }
+    td.nowrap, th.nowrap { white-space:nowrap; }
+    td.vessel { white-space:normal; overflow-wrap:anywhere; }
+    td.slip, td.id { white-space:nowrap; }
+    @media (max-width:600px){ td.slip { white-space:normal; } td.vessel { white-space:normal; } }
+    @media (max-width:600px){ th, td { padding:6px 4px; font-size:12.5px; } }
+    .pill-open { color:var(--open); font-weight:600; } .pill-occ { color:var(--warn); font-weight:600; } .pill-asg { color:#c4b5fd; font-weight:600; }
+    label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+    input, select, textarea { width:100%; padding:9px 10px; background:#0b1016; color:var(--text); border:1px solid var(--border); border-radius:8px; }
+    textarea { min-height:64px; resize:vertical; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:8px; }
+    button { margin-top:12px; background:var(--accent); color:#04121d; border:0; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; }
+    button.secondary { background:#1e2b38; color:var(--text); border:1px solid var(--border); }
+    button:disabled { opacity:0.5; cursor:not-allowed; }
+    pre { background:#080c11; border:1px solid var(--border); border-radius:8px; padding:12px; font-size:12px; overflow:auto; max-height:320px; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .consent { display:none; margin-top:12px; padding:14px; border:1px solid var(--warn); background:#231c0d; border-radius:10px; }
+    .mode-line { font-size:12px; color:var(--muted); margin-top:6px; }
+    .artifacts { font-size:12px; color:var(--muted); margin-top:12px; display:flex; flex-wrap:wrap; gap:4px 8px; }
+    .artifacts a { white-space:nowrap; }
+    a { color:var(--accent); }
+    #custom-endpoint-wrap { display:none; }
+      @media (max-width:600px){
+      #berth-table, #berth-table thead, #berth-table tbody, #berth-table tr, #berth-table td { display:block; }
+      #berth-table thead { display:none; }
+      #berth-table tr { border:1px solid var(--border); border-radius:8px; padding:6px 10px; margin-bottom:8px; }
+      #berth-table td { border:0; padding:2px 0; display:flex; justify-content:space-between; gap:12px; white-space:normal; }
+      #berth-table td::before { content:attr(data-label); color:var(--muted); font-size:12px; flex:none; }
+      #berth-table td.id { white-space:nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="wordmark" aria-label="RESILIENCE Agentic Solutions">
+        <span class="wm-top">RESILIENCE</span>
+        <span class="wm-sub">AGENTIC SOLUTIONS</span>
+      </div>
+      <div>
+        <h1>BayouPort Agentic Dispatch</h1>
+        <div style="color:var(--muted);font-size:13px;">Browser-Native 4-Agent Maritime Operations · Open Agentic Web MVP Profile 0.3</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge" id="check-badge">Built-in self-check (not the official checker)</span>
+      <span class="badge">100% Browser Runtime • $0 Server</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Live Harbor Berth Board (Mutated by website_* Actions)</h2>
+      <div class="table-wrap">
+        <table id="berth-table">
+          <thead><tr><th class="nowrap">Berth</th><th>Slip</th><th class="nowrap">Max Draft</th><th class="nowrap">Status</th><th class="nowrap">Vessel</th></tr></thead>
+          <tbody id="berth-rows"></tbody>
+        </table>
+      </div>
+
+      <h2 style="margin-top:20px;">Dispatch a Vessel (4-Agent Network)</h2>
+      <label for="vessel-name">Vessel Name</label>
+      <input id="vessel-name" value="MV Bayou Star" />
+      <label for="vessel-draft">Draft (feet)</label>
+      <input id="vessel-draft" type="number" value="18" min="4" max="40" />
+      <div class="btn-row">
+        <button id="run-btn" data-agent-check="start">Run 4-Agent Browser Dispatch</button>
+        <button id="audit-btn" class="secondary">Run Built-in Self-Check</button>
+      </div>
+
+      <div id="consent-box" class="consent" role="dialog" aria-live="polite">
+        <strong>Cross-Site Peer Consent Card</strong>
+        <p id="consent-text" style="font-size:13px;margin:6px 0;"></p>
+        <div style="font-size:12px;color:var(--muted);">Nothing is sent to the peer site until you approve. No visitor API key, Authorization header, or private sly_data is ever sent to the peer. The berth board does not change while this card is waiting.</div>
+        <button id="approve-peer">Approve Peer Call</button>
+        <button id="decline-peer" class="secondary">Decline</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Optional BYOK LLM Router (Session-Only)</h2>
+      <label for="byok-provider">Provider</label>
+      <select id="byok-provider">
+        <option value="deterministic-local">Deterministic Zero-Key Mode (Instant, $0)</option>
+        <option value="mozilla-otari">Mozilla Otari (BYOK)</option>
+        <option value="openrouter">OpenRouter (BYOK)</option>
+        <option value="openai">OpenAI (BYOK)</option>
+        <option value="custom-openai-compatible">Custom OpenAI-compatible endpoint (BYOK)</option>
+      </select>
+      <div id="custom-endpoint-wrap">
+        <label for="byok-endpoint">Custom endpoint base URL (e.g. https://llm.example.com/v1)</label>
+        <input id="byok-endpoint" type="url" placeholder="https://your-endpoint.example/v1" />
+      </div>
+      <label for="byok-key">API Key (optional — stays strictly in browser sessionStorage)</label>
+      <input id="byok-key" type="password" data-agent-check="key" placeholder="Leave blank for instant zero-key mode" autocomplete="off" />
+      <div class="mode-line" id="mode-line">Current mode: deterministic-local (no API key entered).</div>
+
+      <h2 style="margin-top:18px;">Ask the Harbor Agent (Chat)</h2>
+      <label for="chat-input">Message</label>
+      <textarea id="chat-input" data-agent-check="input" placeholder="Ask the harbor agent, e.g. Dispatch MV Bayou Star, draft 18 ft"></textarea>
+      <button id="chat-send" data-agent-check="send">Send</button>
+      <div class="mode-line">Chat uses your BYOK key when one is entered. With no key, it runs the same deterministic-local dispatch.</div>
+
+      <h2 style="margin-top:18px;">Live Agent Execution Trace &amp; Self-Check Output</h2>
+      <pre id="trace-out">Click "Run 4-Agent Browser Dispatch" or "Run Built-in Self-Check" to inspect live browser execution.</pre>
+
+      <div class="artifacts">
+        <span>Public Spec Artifacts:</span>
+        <a href="./agent-manifest.json">agent-manifest.json</a> ·
+        <a href="./bayouport_dispatch.network.json">bayouport_dispatch.network.json</a> ·
+        <a href="./links.json">links.json</a> ·
+        <a href="./peer-tugboat/">peer-tugboat/</a> ·
+        <a href="./peer-tugboat/agent-manifest.json">peer-tugboat/agent-manifest.json</a> ·
+        <a href="./peer-tugboat/fleet.json">peer-tugboat/fleet.json</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { createHarborStore, createSiteActions } from "./site-actions.js";
+    import { OpenAgenticRuntime, siteBaseOf } from "./runtime/index.js";
+
+    const store = createHarborStore();
+    const traceOut = document.getElementById("trace-out");
+    const consentBox = document.getElementById("consent-box");
+    const consentText = document.getElementById("consent-text");
+    const providerSel = document.getElementById("byok-provider");
+    const keyInput = document.getElementById("byok-key");
+    const endpointInput = document.getElementById("byok-endpoint");
+    const modeLine = document.getElementById("mode-line");
+
+    // XSS-safe berth board: every cell is a DOM node filled with textContent.
+    function cell(text, className) {
+      const td = document.createElement("td");
+      td.textContent = text == null ? "" : String(text);
+      if (className) td.className = className;
+      return td;
+    }
+    function renderBerths() {
+      const body = document.getElementById("berth-rows");
+      const rows = store.berths.map((b) => {
+        const tr = document.createElement("tr");
+        const idCell = document.createElement("td");
+        const code = document.createElement("code");
+        code.textContent = String(b.id);
+        idCell.appendChild(code);
+        idCell.className = "nowrap id";
+        idCell.dataset.label = "Berth";
+        tr.appendChild(idCell);
+        const slip = cell(b.name, "slip"); slip.dataset.label = "Slip"; tr.appendChild(slip);
+        const dr = cell(b.maxDraftFt + " ft", "nowrap"); dr.dataset.label = "Max Draft"; tr.appendChild(dr);
+        const statusClass = b.status === "OPEN" ? "pill-open nowrap" : b.status === "ASSIGNED" ? "pill-asg nowrap" : "pill-occ nowrap";
+        const st = cell(b.status, statusClass); st.dataset.label = "Status"; tr.appendChild(st);
+        const vs = cell(b.vessel || "—", "vessel"); vs.dataset.label = "Vessel"; tr.appendChild(vs);
+        return tr;
+      });
+      body.replaceChildren(...rows);
+    }
+    renderBerths();
+
+    function currentByok() {
+      const apiKey = keyInput.value.trim();
+      const provider = providerSel.value;
+      document.getElementById("custom-endpoint-wrap").style.display = provider === "custom-openai-compatible" ? "block" : "none";
+      if (!apiKey) {
+        modeLine.textContent = "Current mode: deterministic-local (no API key entered).";
+        return null;
+      }
+      sessionStorage.setItem("bayouport_byok_key", apiKey);
+      modeLine.textContent = "Current mode: BYOK (" + (provider === "deterministic-local" ? "provider picked from key prefix" : provider) + "). The key goes only to that model provider.";
+      return { provider, apiKey, baseUrl: provider === "custom-openai-compatible" ? endpointInput.value.trim() : undefined };
+    }
+    providerSel.onchange = currentByok;
+    keyInput.oninput = currentByok;
+    const saved = sessionStorage.getItem("bayouport_byok_key");
+    if (saved) keyInput.value = saved;
+    currentByok();
+
+    const siteBase = siteBaseOf(location.href);
+    const [manifest, network] = await Promise.all([
+      fetch(new URL("./agent-manifest.json", siteBase)).then((r) => r.json()),
+      fetch(new URL("./bayouport_dispatch.network.json", siteBase)).then((r) => r.json())
+    ]);
+
+    const actions = createSiteActions(store, renderBerths);
+    const runtime = new OpenAgenticRuntime({
+      manifest,
+      network,
+      siteActions: actions,
+      siteBase,
+      requestPeerConsent: (req) => new Promise((resolve) => {
+        consentText.textContent = 'Allow peer_tugboat_broker to contact the linked peer site "' + req.targetPeer + '" (link "' + req.linkName + '" in links.json) for ' + req.payload.vesselName + ' at ' + req.payload.berthId + '?';
+        consentBox.style.display = "block";
+        const done = (v) => { consentBox.style.display = "none"; resolve(v); };
+        document.getElementById("approve-peer").onclick = () => done(true);
+        document.getElementById("decline-peer").onclick = () => done(false);
+      })
+    });
+
+    document.getElementById("audit-btn").onclick = () => {
+      traceOut.textContent = JSON.stringify(runtime.auditSelf(), null, 2);
+    };
+
+    let busy = false;
+    async function runDispatch(userMessage) {
+      if (busy) return;
+      busy = true;
+      document.getElementById("run-btn").disabled = true;
+      try {
+        const vesselName = document.getElementById("vessel-name").value.trim() || "MV Bayou Star";
+        const draftFt = Number(document.getElementById("vessel-draft").value) || 18;
+        const result = await runtime.runDispatchScenario({ vesselName, draftFt, byok: currentByok(), userMessage });
+        traceOut.textContent = JSON.stringify(result, null, 2);
+        if (result.mode && result.mode.startsWith("byok:") && result.model && result.model.finalText) {
+          const note = document.createElement("div");
+          note.id = "model-answer";
+          note.textContent = "Model answer: " + result.model.finalText;
+          traceOut.parentNode.insertBefore(note, traceOut);
+          const old = document.querySelectorAll("#model-answer");
+          if (old.length > 1) old[0].remove();
+        }
+      } finally {
+        busy = false;
+        document.getElementById("run-btn").disabled = false;
+      }
+    }
+
+    document.getElementById("run-btn").onclick = () => runDispatch(null);
+
+    function sendChat() {
+      const box = document.getElementById("chat-input");
+      const msg = box.value.trim();
+      if (!msg) return;
+      const m = msg.match(/\b(\d{1,2})\s*(?:ft|feet|foot)\b/i);
+      if (m) document.getElementById("vessel-draft").value = m[1];
+      const v = msg.match(/\b(?:MV|M\/V|TUG|SS)\s+[A-Z][\w'-]*(?:\s+[A-Z][\w'-]*){0,3}/);
+      if (v) document.getElementById("vessel-name").value = v[0];
+      box.value = "";
+      runDispatch(msg);
+    }
+    document.getElementById("chat-send").onclick = sendChat;
+    document.getElementById("chat-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChat(); }
+    });
+  </script>
+</body>
+</html>

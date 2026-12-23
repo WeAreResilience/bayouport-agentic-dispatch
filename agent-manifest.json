@@ -1,0 +1,53 @@
+{
+  "spec_version": "0.3",
+  "profile": "worldwide-agentic-web-mvp-0.3",
+  "site": {
+    "name": "BayouPort Agentic Dispatch",
+    "publisher": "RESILIENCE Agentic Solutions LLC",
+    "description": "Browser-native Gulf Coast maritime berth scheduling, safety clearance, and visitor-approved cross-site tugboat dispatch agent network.",
+    "cors_enabled": true
+  },
+  "llm_router": {
+    "default_mode": "deterministic-local",
+    "byok_supported": true,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "compatible_providers": [
+      "mozilla-otari",
+      "openrouter",
+      "openai",
+      "custom-openai-compatible"
+    ],
+    "key_storage": "browser-session-only"
+  },
+  "peer_policy": {
+    "allow_outbound_peer_calls": true,
+    "require_visitor_consent": true,
+    "forward_visitor_keys_to_peers": false,
+    "forward_sly_data_to_peers": false
+  },
+  "networks": [
+    {
+      "name": "bayouport_dispatch",
+      "front_man": "harbor_coordinator",
+      "hocon": "./bayouport_dispatch.network.json",
+      "runtime": "./runtime/index.js",
+      "description": "Dispatch a vessel to an open Gulf Coast berth, check draft and hazmat clearance, and ask a linked tug fleet for an escort after the visitor agrees.",
+      "capabilities": [
+        "berth_scheduling",
+        "clearance_verification",
+        "cross_site_tug_dispatch",
+        "mvp_profile_0_3_auditing"
+      ]
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "list_berths",
+      "assign_berth",
+      "check_clearance",
+      "seal_dispatch_receipt"
+    ]
+  }
+}

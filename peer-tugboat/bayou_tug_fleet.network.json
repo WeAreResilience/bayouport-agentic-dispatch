@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "description": "Atchafalaya Tug & Assist Fleet peer network."
+  },
+  "network_name": "bayou_tug_fleet",
+  "spec_version": "0.3",
+  "front_man": "tug_dispatcher",
+  "tools": [
+    {
+      "name": "tug_dispatcher",
+      "function": {
+        "description": "Returns available tugboats, horsepower, bollard pull ratings, and escort ETA for Gulf Coast harbor calls.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The tug request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the tug dispatcher for the Atchafalaya Tug and Assist Fleet. Use website_get_available_tugs to read the fleet list, then report available tugboats, horsepower, bollard pull ratings, and escort ETA. Never invent tugs; use only the tool result.",
+      "tools": [
+        "website_get_available_tugs"
+      ]
+    },
+    {
+      "name": "website_get_available_tugs",
+      "toolbox": "website_get_available_tugs"
+    }
+  ]
+}

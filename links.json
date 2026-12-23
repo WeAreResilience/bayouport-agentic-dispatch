@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "networks": {
+    "bayouport_dispatch": {
+      "bayou_tug_fleet": "./peer-tugboat/bayou_tug_fleet"
+    }
+  },
+  "note": "Relative binding to the co-hosted peer site folder plus its network name (MVP 0.3 section 3.2). The BayouPort runtime resolves it against the page's own URL, so it works on localhost and on any https host. Replace it with the full https network URL once the site is published if a partner runtime requires a full URL."
+}

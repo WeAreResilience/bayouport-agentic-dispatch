@@ -1,0 +1,11 @@
+{
+  "name": "bayouport-open-agentic-web",
+  "version": "1.0.1",
+  "description": "BayouPort Agentic Dispatch — Worldwide Open Agentic Web MVP Profile 0.3 reference website, browser runtime, cross-site peer fleet, and built-in structural self-check.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/verify.test.mjs",
+    "serve": "node scripts/serve-cors.mjs 4173"
+  }
+}

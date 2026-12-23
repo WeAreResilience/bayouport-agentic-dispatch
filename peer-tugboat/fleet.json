@@ -1,0 +1,28 @@
+{
+  "fleet": "Atchafalaya Tug & Assist Fleet",
+  "home_port": "Morgan City, Louisiana",
+  "updated": "2026-12-22",
+  "tugs": [
+    {
+      "name": "TUG Teche Titan",
+      "horsepower": 4200,
+      "bollardPullTons": 52,
+      "status": "AVAILABLE",
+      "etaMinutes": 14
+    },
+    {
+      "name": "TUG Berwick Belle",
+      "horsepower": 3600,
+      "bollardPullTons": 45,
+      "status": "AVAILABLE",
+      "etaMinutes": 22
+    },
+    {
+      "name": "TUG Atchafalaya Ace",
+      "horsepower": 5000,
+      "bollardPullTons": 61,
+      "status": "ON_JOB",
+      "etaMinutes": null
+    }
+  ]
+}

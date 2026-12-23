@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+  <title>Atchafalaya Tug &amp; Assist Fleet — Peer Open Agentic Website</title>
+  <style>
+    :root { --bg:#0B0B0C; --card:#131b24; --border:#253344; --accent:#00E0FF; --warn:#fbbf24; --text:#e6edf5; --muted:#8fa3b8; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); line-height:1.5; }
+    header { padding:20px 28px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+    .brand { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+    .wordmark { display:inline-flex; flex-direction:column; align-items:center; line-height:1; padding:6px 10px; border:1px solid #1d3a44; border-radius:8px; }
+    .wordmark .wm-top { font-size:20px; font-weight:800; letter-spacing:0.14em; color:#ffffff; }
+    .wordmark .wm-sub { font-size:8.5px; font-weight:700; letter-spacing:0.2em; color:var(--accent); margin-top:4px; white-space:nowrap; }
+    .badges { display:flex; flex-wrap:wrap; gap:8px; }
+    .badge { background:#0f293d; color:var(--accent); border:1px solid #1e4d6b; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; white-space:nowrap; }
+    main { max-width:1000px; margin:24px auto; padding:0 20px 48px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; }
+    @media (max-width:860px){ main{ grid-template-columns:minmax(0,1fr); } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; min-width:0; }
+    h1 { margin:0; font-size:22px; } h2 { margin:0 0 12px; font-size:16px; color:var(--accent); }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { text-align:left; padding:8px; border-bottom:1px solid var(--border); }
+    td.nowrap, td:first-child { white-space:nowrap; }
+    .avail { color:var(--accent); font-weight:600; } .busy { color:var(--warn); font-weight:600; }
+    label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+    input, select, textarea { width:100%; padding:9px 10px; background:#0b1016; color:var(--text); border:1px solid var(--border); border-radius:8px; }
+    #custom-endpoint-wrap { display:none; }
+    @media (max-width:600px){
+      #fleet-table, #fleet-table thead, #fleet-table tbody, #fleet-table tr, #fleet-table td { display:block; }
+      #fleet-table thead { display:none; }
+      #fleet-table tr { border:1px solid var(--border); border-radius:8px; padding:6px 10px; margin-bottom:8px; }
+      #fleet-table td { border:0; padding:2px 0; display:flex; justify-content:space-between; gap:12px; white-space:normal; overflow-wrap:anywhere; text-align:right; }
+      #fleet-table td::before { content:attr(data-label); color:var(--muted); font-size:12px; flex:none; text-align:left; }
+    }
+    textarea { min-height:64px; }
+    button { margin-top:12px; background:var(--accent); color:#04121d; border:0; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; }
+    pre { background:#080c11; border:1px solid var(--border); border-radius:8px; padding:12px; font-size:12px; overflow:auto; max-height:300px; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .mode-line { font-size:12px; color:var(--muted); margin-top:6px; }
+    .artifacts { font-size:12px; color:var(--muted); margin-top:12px; display:flex; flex-wrap:wrap; gap:4px 8px; }
+    .artifacts a { white-space:nowrap; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="wordmark" aria-label="RESILIENCE Agentic Solutions">
+        <span class="wm-top">RESILIENCE</span>
+        <span class="wm-sub">AGENTIC SOLUTIONS</span>
+      </div>
+      <div>
+        <h1>Atchafalaya Tug &amp; Assist Fleet</h1>
+        <div style="color:var(--muted);font-size:13px;">Peer Open Agentic Website · network <code>bayou_tug_fleet</code> · linked from <a href="../">BayouPort Agentic Dispatch</a></div>
+      </div>
+    </div>
+    <div class="badges"><span class="badge">Peer Site • Static • $0 Server</span></div>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Fleet List (from fleet.json)</h2>
+      <div class="table-wrap">
+        <table id="fleet-table">
+          <thead><tr><th>Tug</th><th>HP</th><th>Bollard Pull</th><th>Status</th><th>ETA</th></tr></thead>
+          <tbody id="fleet-rows"></tbody>
+        </table>
+      </div>
+      <button id="refresh-btn" data-agent-check="start">Check Available Tugs</button>
+    </section>
+    <section class="card">
+      <h2>Optional BYOK LLM Router (Session-Only)</h2>
+      <label for="byok-provider">Provider</label>
+      <select id="byok-provider">
+        <option value="auto">Auto-detect from key (sk-or- OpenRouter, sk- OpenAI, otk_ Otari)</option>
+        <option value="mozilla-otari">Mozilla Otari (BYOK)</option>
+        <option value="openrouter">OpenRouter (BYOK)</option>
+        <option value="openai">OpenAI (BYOK)</option>
+        <option value="custom-openai-compatible">Custom OpenAI-compatible endpoint (BYOK)</option>
+      </select>
+      <div id="custom-endpoint-wrap">
+        <label for="byok-endpoint">Custom endpoint base URL (e.g. https://llm.example.com/v1)</label>
+        <input id="byok-endpoint" type="url" placeholder="https://your-endpoint.example/v1" />
+      </div>
+      <label for="byok-key">API Key (optional, stays strictly in browser sessionStorage; blank = deterministic-local)</label>
+      <input id="byok-key" type="password" data-agent-check="key" autocomplete="off" placeholder="Leave blank for deterministic-local mode" />
+      <div class="mode-line" id="mode-line">Current mode: deterministic-local.</div>
+
+      <h2 style="margin-top:18px;">Ask the Tug Dispatcher (Chat)</h2>
+      <label for="chat-input">Message</label>
+      <textarea id="chat-input" data-agent-check="input" placeholder="Which tugs are available right now?"></textarea>
+      <button id="chat-send" data-agent-check="send">Send</button>
+
+      <h2 style="margin-top:18px;">Output</h2>
+      <pre id="out">Press "Check Available Tugs" or send a chat message.</pre>
+      <div class="artifacts">
+        <span>Public Spec Artifacts:</span>
+        <a href="./agent-manifest.json">agent-manifest.json</a> ·
+        <a href="./bayou_tug_fleet.network.json">bayou_tug_fleet.network.json</a> ·
+        <a href="./fleet.json">fleet.json</a>
+      </div>
+    </section>
+  </main>
+  <script type="module">
+    import { website_get_available_tugs } from "./site-actions.js";
+    import { PROVIDERS, chooseProvider } from "../runtime/providers.js";
+
+    const out = document.getElementById("out");
+    const keyInput = document.getElementById("byok-key");
+    const modeLine = document.getElementById("mode-line");
+    let network = null;
+
+    function cell(text, cls, label) { const td = document.createElement("td"); td.textContent = text == null ? "—" : String(text); if (cls) td.className = cls; if (label) td.dataset.label = label; return td; }
+    function renderFleet(tugs) {
+      const rows = tugs.map((t) => {
+        const tr = document.createElement("tr");
+        tr.appendChild(cell(t.name, "", "Tug"));
+        tr.appendChild(cell(Number(t.horsepower).toLocaleString("en-US"), "nowrap", "HP"));
+        tr.appendChild(cell(t.bollardPullTons + " t", "nowrap", "Bollard Pull"));
+        tr.appendChild(cell(t.status, t.status === "AVAILABLE" ? "avail nowrap" : "busy nowrap", "Status"));
+        tr.appendChild(cell(t.etaMinutes == null ? "—" : t.etaMinutes + " min", "nowrap", "ETA"));
+        return tr;
+      });
+      document.getElementById("fleet-rows").replaceChildren(...rows);
+    }
+
+    async function loadNetwork() {
+      if (!network) network = await fetch("./bayou_tug_fleet.network.json").then((r) => r.json());
+      return network;
+    }
+
+    const providerSel = document.getElementById("byok-provider");
+    const endpointInput = document.getElementById("byok-endpoint");
+    function providerFor(key) {
+      const name = chooseProvider(providerSel.value, key);
+      const base = PROVIDERS[name];
+      const custom = name === "custom-openai-compatible" ? endpointInput.value.trim().replace(/\/+$/, "") : "";
+      return { name, base: custom || base.baseUrl, model: base.model };
+    }
+    function refreshProviderUi() {
+      document.getElementById("custom-endpoint-wrap").style.display = providerSel.value === "custom-openai-compatible" ? "block" : "none";
+    }
+    providerSel.onchange = refreshProviderUi;
+    refreshProviderUi();
+
+    async function run(userMessage) {
+      const fleet = await website_get_available_tugs();
+      if (fleet.ok) renderFleet(fleet.tugs);
+      const key = keyInput.value.trim();
+      if (!key) {
+        modeLine.textContent = "Current mode: deterministic-local.";
+        const lines = fleet.available.map((t) => t.name + " (" + t.horsepower.toLocaleString("en-US") + " HP), ETA " + t.etaMinutes + " min");
+        out.textContent = JSON.stringify({ mode: "deterministic-local", agent: "tug_dispatcher", tool: "website_get_available_tugs", result: fleet, answer: "Available tugs: " + lines.join("; ") }, null, 2);
+        return;
+      }
+      sessionStorage.setItem("tug_byok_key", key);
+      const p = providerFor(key);
+      modeLine.textContent = "Current mode: byok:" + p.name + ". The key goes only to that model provider.";
+      const net = await loadNetwork();
+      const agent = net.tools.find((t) => t.name === "tug_dispatcher");
+      const tools = [{ type: "function", function: { name: "website_get_available_tugs", description: "Read the fleet list and return every tug with status and ETA.", parameters: { type: "object", properties: {} } } }];
+      const messages = [
+        { role: "system", content: "[tug_dispatcher] " + agent.instructions },
+        { role: "user", content: userMessage || "Which tugs are available right now?" }
+      ];
+      const trace = [];
+      let finalText = null, error = null;
+      try {
+        for (let step = 0; step < 4; step++) {
+          if (!/^https?:\/\//.test(p.base)) {
+            out.textContent = JSON.stringify({ mode: "byok:" + p.name, error: "Custom provider needs an http(s) endpoint base URL." }, null, 2);
+            return;
+          }
+      const res = await fetch(p.base + "/chat/completions", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+            body: JSON.stringify({ model: p.model, temperature: 0.1, messages, tools, tool_choice: "auto" })
+          });
+          const data = await res.json().catch(() => null);
+          if (!res.ok) throw new Error("Model request failed: " + (data && data.error && data.error.message ? data.error.message : "HTTP " + res.status));
+          const msg = (data.choices && data.choices[0] && data.choices[0].message) || {};
+          const calls = Array.isArray(msg.tool_calls) ? msg.tool_calls : [];
+          trace.push({ modelText: msg.content || null, toolCalls: calls.map((c) => c.function && c.function.name) });
+          if (!calls.length) { finalText = msg.content || ""; break; }
+          messages.push({ role: "assistant", content: msg.content ?? null, tool_calls: calls });
+          for (const c of calls) {
+            const r = c.function && c.function.name === "website_get_available_tugs" ? fleet : { ok: false, error: "Unknown tool" };
+            messages.push({ role: "tool", tool_call_id: c.id, content: JSON.stringify(r) });
+          }
+        }
+      } catch (e) { error = e.message; }
+      out.textContent = JSON.stringify({ mode: "byok:" + p.name, endpoint: p.base + "/chat/completions", agent: "tug_dispatcher", modelTrace: trace, finalText, error, fleet }, null, 2);
+    }
+
+    document.getElementById("refresh-btn").onclick = () => run(null);
+    document.getElementById("chat-send").onclick = () => { const b = document.getElementById("chat-input"); const m = b.value.trim(); b.value = ""; run(m || null); };
+    document.getElementById("chat-input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); document.getElementById("chat-send").click(); } });
+    const saved = sessionStorage.getItem("tug_byok_key");
+    if (saved) keyInput.value = saved;
+    website_get_available_tugs().then((f) => { if (f.ok) renderFleet(f.tugs); });
+  </script>
+</body>
+</html>
